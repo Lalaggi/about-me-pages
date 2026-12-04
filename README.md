@@ -50,4 +50,6 @@ https://gitlab.com/Lalaggi/about-me-pages/-/issues
 
 ## License
 
-GPL-3.0 - see [LICENSE](LICENSE).
+The site code (HTML, CSS, and JavaScript) is licensed under the MIT License — see [LICENSE](LICENSE).
+
+The site content (prose, images, and other creative assets) is licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0) — see [LICENSE-CONTENT](LICENSE-CONTENT).
