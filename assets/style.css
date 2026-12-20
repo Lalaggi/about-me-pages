@@ -43,7 +43,7 @@ body {
 .hero {
   max-width: 760px;
   margin: 0 auto;
-  padding: 6rem 1.5rem 3rem;
+  padding: 4.5rem 1.5rem 2rem;
   text-align: center;
 }
 
@@ -55,53 +55,35 @@ body {
 }
 
 .handle {
-  display: block;
-  font-size: 0.4em;
+  font-size: 0.45em;
   font-weight: 500;
   color: var(--on-surface-variant);
-  margin-top: 0.5rem;
   letter-spacing: 0;
-}
-
-.pronouns {
-  display: inline-block;
-  margin-top: 1.2rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--on-primary-container);
-  background: var(--primary-container);
-  border-radius: 999px;
-  padding: 0.3rem 1rem;
-}
-
-.transgender {
-  display: inline-block;
-  margin-top: 1.2rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--on-primary-container);
-  background: var(--primary-container);
-  border-radius: 999px;
-  padding: 0.3rem 1rem;
+  white-space: nowrap;
 }
 
 .tagline {
-  margin-top: 1.4rem;
-  font-size: 1.3rem;
+  margin-top: 0.85rem;
+  font-size: 1.15rem;
   font-weight: 500;
   color: var(--on-surface);
 }
 
-.bio {
-  margin-top: 0.8rem;
+.pronouns {
   color: var(--on-surface-variant);
-  max-width: 540px;
+  font-weight: 400;
+}
+
+.bio {
+  margin-top: 0.7rem;
+  color: var(--on-surface-variant);
+  max-width: 600px;
   margin-inline: auto;
 }
 
 /* Links */
 .links {
-  margin-top: 2rem;
+  margin-top: 1.75rem;
   display: flex;
   gap: 0.75rem;
   justify-content: center;
@@ -146,7 +128,7 @@ main {
 }
 
 section {
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
 }
 
 h2 {
@@ -154,12 +136,6 @@ h2 {
   font-weight: 600;
   letter-spacing: -0.01em;
   margin-bottom: 1.4rem;
-}
-
-.about p {
-  color: var(--on-surface-variant);
-  margin-bottom: 1rem;
-  max-width: 720px;
 }
 
 /* Project grid */
