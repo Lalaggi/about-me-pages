@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoString — Ellie (Lalaggi)</title>
+  <meta name="description" content="A client-side Fabric mod mitigating MC-265322, the sign-translation/anvil-rename information leak, built for Minecraft 1.21 through 26.3." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>NoString</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/NoString" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/NoString" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/NoString" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">A client-side Fabric mod mitigating MC-265322, the sign-translation/anvil-rename information leak, built for Minecraft 1.21 through 26.3.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/NoString" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"NoString","url":"https://gitlab.com/Lalaggi/NoString","github":"https://github.com/Lalaggi/NoString","codeberg":"https://codeberg.org/Lalaggi/NoString","desc":"A client-side Fabric mod mitigating MC-265322, the sign-translation/anvil-rename information leak, built for Minecraft 1.21 through 26.3."};</script>
+  <script>const README_DATA = {"text":"# NoString\n\nNoString is a client-side Fabric mod that mitigates **MC-265322**, the \"sign\ntranslation\" / \"anvil rename\" information leak. It builds for every stable\nMinecraft release from **1.21** through **26.3** from one shared codebase.\n\n## The exploit\n\nMinecraft's rich-text format supports `{\"translate\": \"...\"}` and\n`{\"keybind\": \"...\"}` components. The client resolves these using its own\nlanguage files, keybinds and installed mods.\n\nSince 1.20, the sign editor flattens each line to a plain `String` with\n`Component.getString()` before sending it back in\n`ServerboundSignUpdatePacket`. A malicious server can force-open and instantly\nclose the sign editor, so the player never sees it, and receive the resolved\ntext. The same trick works with `ServerboundRenameItemPacket`: a server puts an\nitem with a translatable/keybind name into an anvil and the client sends the\nresolved name back.\n\nThat can leak:\n\n- the client's language (through vanilla translation keys),\n- the client's keybinds,\n- which client-side mods are installed (through modded translation keys such as\n  `sodium.option_impact.low`).\n\nThe exploit is [MC-265322](https://bugs.mojang.com/browse/MC-265322). It has\nbeen exploited in the wild. As of 26.3, Mojang has not published a fix.\n\n## The mitigation\n\nFor translatable and keybind components, NoString resolves only keys that are\npart of **vanilla Minecraft**. Non-vanilla translation keys and keybinds are\nreplaced with their untranslated key (or the server-supplied fallback), exactly\nas they would appear on a vanilla client that does not have the relevant mod\ninstalled. Vanilla keys still resolve normally, so a NoString client is\nindistinguishable from a vanilla client.\n\nVanilla language and keybind resolution is deliberately left alone: a vanilla\nclient resolves those too, and suppressing them would make NoString clients\nstand out. The goal is to make modded keys and keybinds behave as if the mod\nwere not installed.\n\nThe sanitizer covers nested translation arguments, keybind contents, NBT,\nselector and object contents, and is applied to both the sign editor and the\nanvil rename path.\n\n## Supported versions\n\n| Minecraft | Java | Fabric Loader |\n| --- | --- | --- |\n| 1.21 – 1.21.11 | 21 | 0.20.1+ |\n| 26.1 – 26.3 | 25 | 0.20.1+ |\n\n26.3 is the latest stable release at the time of writing. Every stable release\nin those ranges is registered in `settings.gradle`:\n\n```\n1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8,\n1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3\n```\n\n## Building\n\nBuild every version:\n\n```sh\n./gradlew buildAll\n```\n\nJars and sources jars are written to:\n\n```\nbuild/libs/\u003cmod version>+\u003cminecraft version>/\n```\n\nBuild one version:\n\n```sh\n./gradlew :26.3:buildAndCollect\n./gradlew :1.21.5:buildAndCollect\n```\n\nThe build uses [Stonecutter](https://stonecutter.kikugie.dev/) for the\nmulti-version source processing and\n[loom-back-compat](https://codeberg.org/KikuGie/loom-back-compat) to switch\nbetween the remapping Loom (\u003c26.1) and unobfuscated Loom (>=26.1).\n\n## Adding a Minecraft version\n\n1. Add the release to the `versions(...)` list in `settings.gradle`.\n2. Run the build. The Minecraft dependency, Java level, mod metadata and mixin\n   compatibility level are all derived from the version.\n3. If the release changed an API used here, add a `//? if >=x.y.z` branch in\n   the affected source file. The shared source is normally kept in the\n   current active version's state; change the active version in\n   `stonecutter.gradle` (or use the generated switch tasks) when editing.\n\nThe API cut points currently handled are:\n\n- **1.21.2**: `DeprecatedTranslationsInfo` and selector record accessors.\n- **1.21.9**: `ObjectContents`.\n- **26.1**: Java 25, unobfuscated game classes, new NBT/object contents APIs.\n- **26.3**: `SignTextSlot` and `List\u003cComponent>`-based `SignText`.\n\nFabric API is not required at runtime; NoString only needs Fabric Loader.\n\n## License\n\nApache-2.0. See `LICENSE`.\n","blobBase":"https://gitlab.com/Lalaggi/NoString/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/NoString/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

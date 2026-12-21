@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WayClicker — Ellie (Lalaggi)</title>
+  <meta name="description" content="A Wayland auto-clicker with a GTK4/libadwaita GUI using the Linux uinput subsystem." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>WayClicker</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/WayClicker" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/WayClicker" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/WayClicker" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/pause.svg" alt="" aria-hidden="true" /> Paused — on break, will continue later</p>
+    <p class="project-desc">A Wayland auto-clicker with a GTK4/libadwaita GUI using the Linux uinput subsystem.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/WayClicker" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"WayClicker","url":"https://gitlab.com/Lalaggi/WayClicker","github":"https://github.com/Lalaggi/WayClicker","codeberg":"https://codeberg.org/Lalaggi/WayClicker","desc":"A Wayland auto-clicker with a GTK4/libadwaita GUI using the Linux uinput subsystem.","paused":true};</script>
+  <script>const README_DATA = {"text":"# WayClicker\n\nA Wayland auto-clicker with a GTK4/libadwaita GUI. Uses the Linux uinput subsystem to generate synthetic mouse events, with keyboard-to-mouse remapping.\n\n**Source:** [gitlab.com/Lalaggi/WayClicker](https://gitlab.com/Lalaggi/WayClicker)\n\n![WayClicker GUI](screenshots/WayClicker%20Main.png)\n\n## Features\n\n- **Key binds** — map keyboard keys to 5 mouse buttons (Left, Middle, Right, Back, Forward)\n- **Hold / toggle** — hold-to-click or press-to-toggle\n- **Intervals** — configurable click interval (5–1000 ms) and press/release delay (0–100 ms)\n- **Lock key** — temporarily disable all bindings\n- **Auto-detect** — finds connected keyboard devices\n- **Persistent config** — TOML file at `~/.config/wayclicker/config.toml` (auto-migrates from old `~/.config/LAC/clicker.toml`)\n\n## Dependencies\n\n- Linux with `uinput` support (`/dev/uinput`)\n- **Rust** (edition 2021), **GTK4**, **libadwaita**\n\n**Arch Linux:**\n```bash\nsudo pacman -S rust gtk4 libadwaita\n```\n\n**Debian/Ubuntu:**\n```bash\nsudo apt install cargo libgtk-4-dev libadwaita-1-dev\n```\n\n**Fedora:**\n```bash\nsudo dnf install rust gtk4-devel libadwaita-devel\n```\n\n## Installation\n\n### Flatpak\n\n```bash\nflatpak remote-add --if-not-exists lalaggi-flatpak https://flatpak.lalaggi.xyz/lalaggi-flatpak.flatpakrepo\nflatpak install lalaggi-flatpak xyz.lalaggi.wayclicker\n```\n\n### Recommended: [gitpkg](https://gitlab.com/Lalaggi/gitpkg)\n\n```bash\ngitpkg install Lalaggi/WayClicker --supplier gitlab.com\n```\n\n### From Source\n\n```bash\ngit clone https://gitlab.com/Lalaggi/WayClicker.git\ncd WayClicker\ncargo build --release   # binary at target/release/wayclicker\n```\n\n## Usage\n\n```bash\ncargo run --release\n# or: ./target/release/wayclicker\n```\n\n### Permissions\n\nYour user needs access to `/dev/uinput`. Either run as root or set up a udev rule:\n\n```bash\nsudo make setup-permissions\n```\n\nThis grants access to users in the `input` group.\n\n### Configuration\n\nSettings save automatically to `~/.config/wayclicker/config.toml` (legacy `~/.config/LAC/clicker.toml` is auto-migrated on first run):\n\n```toml\nbinds = [30, 0, 88, 0, 0, 0]  # keycodes (0 = unbound)\nhold = false\ncooldown = 25                 # ms between clicks\npr_cooldown = 0               # ms between press and release\n```\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/WayClicker/-/issues\n\n## License\n\nMIT — see [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/WayClicker/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/WayClicker/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

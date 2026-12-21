@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flatpak-repo — Ellie (Lalaggi)</title>
+  <meta name="description" content="A personal Flatpak repository hosting app builds." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>flatpak-repo</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/flatpak-repo" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/lalaggi-flatpak" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/flatpak-repo" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">A personal Flatpak repository hosting app builds.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/flatpak-repo" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"flatpak-repo","url":"https://gitlab.com/Lalaggi/flatpak-repo","github":"https://github.com/Lalaggi/lalaggi-flatpak","codeberg":"https://codeberg.org/Lalaggi/flatpak-repo","desc":"A personal Flatpak repository hosting app builds."};</script>
+  <script>const README_DATA = {"text":"# flatpak-repo\n\nCentral Flatpak repository for Lalaggi apps — add it once and install/update any app from it.\n\n**Source:** [gitlab.com/Lalaggi/flatpak-repo](https://gitlab.com/Lalaggi/flatpak-repo)\n\n## Install\n\nAdd the repository:\n\n```bash\nflatpak remote-add --if-not-exists lalaggi-flatpak https://flatpak.lalaggi.xyz/lalaggi-flatpak.flatpakrepo\n```\n\nThen install any app from the repo:\n\n```bash\nflatpak install lalaggi-flatpak xyz.lalaggi.semitone    # music player\nflatpak install lalaggi-flatpak xyz.lalaggi.velox        # media downloader\nflatpak install lalaggi-flatpak xyz.lalaggi.ariagui      # aria2 frontend\nflatpak install lalaggi-flatpak xyz.lalaggi.streamline   # video transcoder\nflatpak install lalaggi-flatpak xyz.lalaggi.wayclicker   # Wayland auto-clicker\n```\n\nUpdate everything later with:\n\n```bash\nflatpak update\n```\n\nTo remove the repo:\n\n```bash\nflatpak remote-delete lalaggi-flatpak\n```\n\n> The `.flatpakrepo` embeds the public key and sets `GPGVerify` automatically when the repo is signed, so no manual key import is needed. For an unsigned local build, use `flatpak remote-add --no-gpg-verify ...`.\n\n## Available Apps\n\n| App | ID | Source |\n|-----|----|--------|\n| Semitone | `xyz.lalaggi.semitone` | [gitlab.com/Lalaggi/semitone](https://gitlab.com/Lalaggi/semitone) |\n| Velox | `xyz.lalaggi.velox` | [gitlab.com/Lalaggi/Velox](https://gitlab.com/Lalaggi/Velox) |\n| AriaGUI | `xyz.lalaggi.ariagui` | [gitlab.com/Lalaggi/ariagui](https://gitlab.com/Lalaggi/ariagui) |\n| Streamline | `xyz.lalaggi.streamline` | [gitlab.com/Lalaggi/Streamline](https://gitlab.com/Lalaggi/Streamline) |\n| WayClicker | `xyz.lalaggi.wayclicker` | [gitlab.com/Lalaggi/WayClicker](https://gitlab.com/Lalaggi/WayClicker) |\n\nApps are built from source via `flatpak-builder` and published as a static OSTree repo.\n\n## For Maintainers\n\n### How it works\n\n```\napps.toml  →  build.sh  →  ./repo/  →  publish.sh  →  Cloudflare R2 / Codeberg Pages\n(what to       (build +       (static       (upload static\n build)        export)        OSTree)       files over HTTPS)\n```\n\nThe repo is just static files served over HTTPS at `https://flatpak.lalaggi.xyz/`. Users add it via the single `.flatpakrepo` file at `https://flatpak.lalaggi.xyz/lalaggi-flatpak.flatpakrepo` — no manual GPG import required when signed.\n\n### Files\n\n| File | Purpose |\n|------|---------|\n| `apps.toml` | Which apps to build and `base_url` (the only file you edit day-to-day) |\n| `build.sh` | Clone/build/export each app, finalize the repo, generate `lalaggi-flatpak.flatpakrepo` |\n| `publish.sh` | Upload `./repo` to R2 or a Codeberg Pages `pages` branch |\n| `flatpak-repo.pub.asc` | Public GPG key (embedded into the `.flatpakrepo` when signing) |\n\n`./repo/` is gitignored — only scripts and `apps.toml` live in git.\n\n### Adding an App\n\nAppend to `apps.toml`:\n\n```toml\n[apps.myapp]\nid = \"com.example.myapp\"\ngit = \"https://gitlab.com/Lalaggi/myapp.git\"   # or: source = \"../myapp\"\nref = \"main\"\nmanifest = \"pkgs/flatpak/com.example.myapp.json\"\n```\n\nThen rebuild.\n\n### Build\n\n```bash\n./build.sh                 # all apps\n./build.sh --app velox     # just one (repeatable)\n```\n\nGPG signing is automatic if your keyring has the repo key; otherwise the repo is built unsigned (users would need `--no-gpg-verify`). Force with `--sign` / `--no-sign`. The install file lands at `repo/lalaggi-flatpak.flatpakrepo`.\n\nOverride the served URL at build time:\n\n```bash\nREPO_URL=https://flatpak.lalaggi.xyz ./build.sh\n# or\n./build.sh --url https://flatpak.lalaggi.xyz\n```\n\n### Publish\n\n#### Cloudflare R2 (recommended)\n\n1. Create an R2 bucket with public access and point a DNS record at it (e.g. `flatpak.lalaggi.xyz`).\n2. Set `base_url` in `apps.toml`, then:\n\n```bash\nexport R2_ACCOUNT_ID=... R2_BUCKET=... R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=...\n./build.sh\n./publish.sh r2\n```\n\n#### Codeberg Pages\n\n```bash\n./build.sh\n./publish.sh codeberg\n```\n\nThe `pages` branch is served by Codeberg Pages (uptime is hit-and-miss, so R2 is recommended).\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/flatpak-repo/-/issues\n\n## License\n\nMIT — see [LICENSE](LICENSE). The build scripts and repository metadata are MIT; each packaged application retains its own license.\n","blobBase":"https://gitlab.com/Lalaggi/flatpak-repo/-/blob/pages","sourceUrl":"https://gitlab.com/Lalaggi/flatpak-repo/-/blob/pages/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

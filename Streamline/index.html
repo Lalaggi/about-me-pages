@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streamline — Ellie (Lalaggi)</title>
+  <meta name="description" content="A simple GTK4/libadwaita video transcoder written in Rust, powered by ffmpeg." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>Streamline</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/Streamline" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/streamline" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/Streamline" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">A simple GTK4/libadwaita video transcoder written in Rust, powered by ffmpeg.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/Streamline" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"Streamline","url":"https://gitlab.com/Lalaggi/Streamline","github":"https://github.com/Lalaggi/streamline","codeberg":"https://codeberg.org/Lalaggi/Streamline","desc":"A simple GTK4/libadwaita video transcoder written in Rust, powered by ffmpeg."};</script>
+  <script>const README_DATA = {"text":"# Streamline\n\nA simple video transcoder built with GTK4/libadwaita and Rust.\n\n**Source:** [gitlab.com/Lalaggi/Streamline](https://gitlab.com/Lalaggi/Streamline)\n\n## Features\n\n- **Transcoding** — Encode videos with ffmpeg, real-time progress tracking, batch queue processing\n- **Containers** — MP4, MKV, WebM output formats\n- **Codecs** — H.264, H.265, VP9, AV1 video; AAC, MP3, FLAC, Opus audio\n- **Quality** — CRF-based quality control with codec-aware defaults and ranges\n- **Resize** — Scale to 4K, 1440p, 1080p, 720p, 480p, or keep source resolution\n- **Frame Rate** — Convert to 60, 30, 24, 25 fps, or keep source frame rate\n- **Audio** — Configurable bitrate (128–320 kbps) for codecs that support it\n- **Queue** — Add multiple files, see input → output at a glance, remove individual entries\n- **Input** — Drag-and-drop or file browser, probes files with ffprobe for duration/resolution info\n- **Output** — Choose a custom output directory, or write alongside the source file\n- **UI** — Adaptive libadwaita design, toast notifications for errors and completion\n\n## Dependencies\n\n**Arch Linux:**\n```bash\nsudo pacman -S rust gtk4 libadwaita ffmpeg\n```\n\n**Debian/Ubuntu:**\n```bash\nsudo apt install cargo libgtk-4-dev libadwaita-1-dev ffmpeg\n```\n\n**Fedora:**\n```bash\nsudo dnf install rust gtk4-devel libadwaita-devel ffmpeg-free\n```\n\n**OpenSUSE Tumbleweed:**\n```bash\nsudo zypper install rust gtk4-devel libadwaita-devel ffmpeg\n```\n\n**Void Linux:**\n```bash\nsudo xbps-install rust gtk4-devel libadwaita-devel ffmpeg\n```\n\n**Alpine:**\n```bash\nsudo apk add rust gtk4.0-dev libadwaita-dev ffmpeg\n```\n\n## Installation\n\n### Flatpak\n\n```bash\nflatpak remote-add --if-not-exists lalaggi-flatpak https://flatpak.lalaggi.xyz/lalaggi-flatpak.flatpakrepo\nflatpak install lalaggi-flatpak xyz.lalaggi.streamline\n```\n\n### Recommended: [gitpkg](https://gitlab.com/Lalaggi/gitpkg)\n\n```bash\ngitpkg install Lalaggi/Streamline --supplier gitlab.com\n```\n\n### From Source\n\n```bash\ngit clone https://gitlab.com/Lalaggi/Streamline.git\ncd streamline\ncargo build --release\nsudo cp target/release/streamline /usr/local/bin/\n```\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/Streamline/-/issues\n\n## License\n\nApache-2.0 — see [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/Streamline/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/Streamline/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

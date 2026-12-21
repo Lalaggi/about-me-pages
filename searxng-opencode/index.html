@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>searxng-opencode — Ellie (Lalaggi)</title>
+  <meta name="description" content="A local, keyless SearXNG instance used by the OpenCode assistant for private web search when the built-in search fails." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>searxng-opencode</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/searxng-opencode" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/searxng-opencode" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/searxng-opencode" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">A local, keyless SearXNG instance used by the OpenCode assistant for private web search when the built-in search fails.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/searxng-opencode" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"searxng-opencode","url":"https://gitlab.com/Lalaggi/searxng-opencode","github":"https://github.com/Lalaggi/searxng-opencode","codeberg":"https://codeberg.org/Lalaggi/searxng-opencode","desc":"A local, keyless SearXNG instance used by the OpenCode assistant for private web search when the built-in search fails."};</script>
+  <script>const README_DATA = {"text":"# SearXNG for OpenCode\n\nA local, keyless SearXNG instance used by the global OpenCode `searxng` skill.\nIt replaces paid/credit-gated web search when OpenCode's built-in `websearch`\nfails or asks for an API key.\n\n- Container: `searxng-opencode`\n- Bind address: `127.0.0.1:8888` only\n- API: `http://127.0.0.1:8888/search?q=...&format=json`\n- Project: `~/Programming/Projects/searxng-opencode`\n- Global skill: `~/.config/opencode/skills/searxng/SKILL.md`\n\n## Quick start\n\n```bash\ncd ~/Programming/Projects/searxng-opencode\n./run.sh              # create/start and wait for health\n./run.sh --restart    # recreate after editing settings.yml\n./stop.sh             # stop\npodman logs searxng-opencode\n```\n\n`run.sh` generates a stable instance secret in `.env` (mode `600`) on first\nstart. The `.env` file is git-ignored.\n\nTest it:\n\n```bash\ncurl -sS 'http://127.0.0.1:8888/search?q=latest+linux+kernel&format=json' \\\n  | python3 -m json.tool | head -40\n```\n\n## Engine policy\n\nMeasured with the scripts in `bench/` against ten representative queries:\n\n| Role | Engines | Why |\n| --- | --- | --- |\n| Primary | `google cse`, `swisscows`, `privacywall` | Highest combined relevance in the cleanest benchmark; Swisscows and PrivacyWall keep answering when Google CSE is throttled |\n| Fallback | `bing`, `brave`, `mojeek` | Different indexes and good coverage, but more rate-limit prone |\n| Manual | `yahoo`, `luxxle`, `wikipedia` | Available via `--engines`, not used by default |\n\nKey findings:\n\n- **`google cse` is keyless** in SearXNG. It fetches a public CSE token and\n  returns 20 high-quality Google results without an API key.\n- The plain **`google` scraper is disabled**: Google's `/wml/` endpoint now\n  returns HTTP 403 from this host.\n- **DuckDuckGo is completely removed.** Every `duckduckgo*` engine is excluded\n  and autocomplete is blank, so this instance never sends a request to DDG.\n- Qwant and Startpage hit CAPTCHA; Yep/Tusksearch return HTTP errors;\n  SearchRockit times out; Mwmbl returns noisy, stale results. They are not\n  enabled.\n- Bing's scraped results were inconsistent from this IP (occasionally random\n  or dictionary results), so it is fallback rather than primary.\n\nThe skill's wrapper retries the fallback set when the primary returns fewer\nthan three results, including when the whole primary request fails.\n\n## Use from OpenCode\n\nThe skill is globally discovered from\n`~/.config/opencode/skills/searxng/` and is registered in `opencode.json` with\nan explicit `skill` allow rule. `~/.config/opencode/AGENTS.md` tells agents to\nswitch to it when built-in search fails or asks for credits.\n\nDirect use:\n\n```bash\npython3 ~/.config/opencode/skills/searxng/scripts/search.py \"query\"\npython3 ~/.config/opencode/skills/searxng/scripts/search.py --num 10 \"query\"\npython3 ~/.config/opencode/skills/searxng/scripts/search.py --time-range month \"query\"\npython3 ~/.config/opencode/skills/searxng/scripts/search.py --json \"query\"\n```\n\nThe wrapper starts the container automatically if it is not running.\n\n## Files\n\n| Path | Purpose |\n| --- | --- |\n| `settings.yml` | SearXNG engines, JSON API, no-DDG policy |\n| `run.sh` / `stop.sh` | Podman lifecycle helpers |\n| `compose.yaml` | Optional `podman-compose` service |\n| `bench/` | Reproducible engine probes and benchmark results |\n| `~/.config/opencode/skills/searxng/` | Global skill + `search.py` wrapper |\n| `~/.config/opencode/AGENTS.md` | Global fallback policy |\n\n## Notes\n\n- `settings.yml` is read at container start. After editing it, run\n  `./run.sh --restart`.\n- SearXNG suspends a throttled engine temporarily (180 s for HTTP 429) and the\n  remaining engines still answer. The wrapper's fallback covers prolonged\n  outages.\n- The container binds to loopback only; do not publish it to a public\n  interface.\n\n## License\n\nThe wrapper scripts and configuration in this repository are licensed under the MIT License — see [LICENSE](LICENSE).\n\nSearXNG itself is licensed under AGPL-3.0-or-later; see [NOTICE](NOTICE).\n","blobBase":"https://gitlab.com/Lalaggi/searxng-opencode/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/searxng-opencode/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

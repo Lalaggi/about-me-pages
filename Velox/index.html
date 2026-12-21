@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velox — Ellie (Lalaggi)</title>
+  <meta name="description" content="A GTK4/libadwaita media downloader written in Vala, with SponsorBlock and playlist support." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>Velox</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/Velox" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/Velox" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/Velox" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/star.svg" alt="" aria-hidden="true" /> Featured project</p>
+    <p class="project-desc">A GTK4/libadwaita media downloader written in Vala, with SponsorBlock and playlist support.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/Velox" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"Velox","url":"https://gitlab.com/Lalaggi/Velox","github":"https://github.com/Lalaggi/Velox","codeberg":"https://codeberg.org/Lalaggi/Velox","desc":"A GTK4/libadwaita media downloader written in Vala, with SponsorBlock and playlist support.","flagship":true};</script>
+  <script>const README_DATA = {"text":"\u003cimg align=\"left\" alt=\"Velox\" src=\"assets/app.svg\" width=\"128\" />\n\n# Velox\n\nA GTK4 media downloader written in Vala.\n\n**Source:** [gitlab.com/Lalaggi/Velox](https://gitlab.com/Lalaggi/Velox)\n\n![Velox main window](screenshots/Velox%20Main.png)\n\n## Features\n\n- **Download** — Paste one or more URLs, choose format and quality, and download with real-time progress\n- **Formats** — Video (MP4, MKV, WebM) or audio-only (M4A, MP3, FLAC, Opus), codec selection (H.264, H.265, VP9, AV1), quality presets (2160p down to 240p)\n- **Metadata** — Embed metadata, thumbnails, chapters, and subtitles (with auto-generated and language selection)\n- **SponsorBlock** — Remove or mark sponsored segments, configurable categories\n- **Playlists** — Automatic playlist expansion into individual videos\n- **Concurrency** — Configurable parallel downloads with a managed queue\n- **Settings** — Persistent preferences for output directory, filename templates, network options, download archive, rate limiting, and custom yt-dlp arguments\n- **Visuals** — Video thumbnails with site-icon fallbacks, system light/dark mode via Adwaita, responsive layout\n\n## Dependencies\n\n**Arch Linux:**\n```bash\nsudo pacman -S vala meson gtk4 libadwaita json-glib libsoup3\n```\n\n**Debian/Ubuntu:**\n```bash\nsudo apt install vala meson libgtk-4-dev libadwaita-1-dev libjson-glib-dev libsoup-3.0-dev\n```\n\n**Fedora:**\n```bash\nsudo dnf install vala meson gtk4-devel libadwaita-devel json-glib-devel libsoup3-devel\n```\n\n**OpenSUSE Tumbleweed:**\n```bash\nsudo zypper install vala meson gtk4-devel libadwaita-devel json-glib-devel libsoup3-devel\n```\n\n**Void Linux:**\n```bash\nsudo xbps-install vala meson gtk4-devel libadwaita-devel json-glib-devel libsoup3-devel\n```\n\n**Alpine:**\n```bash\nsudo apk add vala meson gtk4.0-dev libadwaita-dev json-glib-dev libsoup3-dev\n```\n\n**Runtime dependency:** [yt-dlp](https://github.com/yt-dlp/yt-dlp) must be installed and available on `PATH`.\n\n## Installation\n\n### Flatpak\n\n```bash\nflatpak remote-add --if-not-exists lalaggi-flatpak https://flatpak.lalaggi.xyz/lalaggi-flatpak.flatpakrepo\nflatpak install lalaggi-flatpak xyz.lalaggi.velox\n```\n\n### Recommended: [gitpkg](https://gitlab.com/Lalaggi/gitpkg)\n\n```bash\ngitpkg install Lalaggi/Velox --supplier gitlab.com\n```\n\n### From Source\n\n```bash\ngit clone https://gitlab.com/Lalaggi/Velox.git\ncd velox\nmeson setup build --buildtype=release --prefix=/usr\nsudo ninja -C build install\n```\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/Velox/-/issues\n\n## License\n\nApache-2.0 — see [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/Velox/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/Velox/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

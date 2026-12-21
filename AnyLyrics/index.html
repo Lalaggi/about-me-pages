@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnyLyrics — Ellie (Lalaggi)</title>
+  <meta name="description" content="A tiny Go terminal tool that converts pasted lyric files (LRC, LRC+, ELRC, TTML, plain text) to plain text and copies them to the Wayland clipboard." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>AnyLyrics</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/AnyLyrics" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/AnyLyrics" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/AnyLyrics" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">A tiny Go terminal tool that converts pasted lyric files (LRC, LRC+, ELRC, TTML, plain text) to plain text and copies them to the Wayland clipboard.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/AnyLyrics" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"AnyLyrics","url":"https://gitlab.com/Lalaggi/AnyLyrics","github":"https://github.com/Lalaggi/AnyLyrics","codeberg":"https://codeberg.org/Lalaggi/AnyLyrics","desc":"A tiny Go terminal tool that converts pasted lyric files (LRC, LRC+, ELRC, TTML, plain text) to plain text and copies them to the Wayland clipboard."};</script>
+  <script>const README_DATA = {"text":"# anylyrics\n\nA tiny terminal tool that turns a pasted lyric file into plain text and copies\nit to the Wayland clipboard.\n\nSupported input formats are auto-detected:\n\n| Format | Description |\n|---|---|\n| **LRC** | Classic line-synced `[mm:ss.xx]text` |\n| **LRC+** | Word/syllable-timed format ([spec](https://gitlab.com/Lalaggi/semitone/-/raw/main/docs/LRCPLUS_SPEC_V3.md)) |\n| **ELRC** | Extended LRC with inline `\u003cmm:ss.xx>` word tags and optional `v2:` voice prefixes |\n| **TTML** | Word-timed XML (e.g. Apple Music) |\n| plain text | Passed through unchanged |\n\n## Build & run\n\n```sh\ngo build -o anylyrics .\n./anylyrics\n```\n\n## Usage\n\n1. Paste the full lyric file (or press `ctrl+v` to pull it from the clipboard).\n2. Press `ctrl+enter` (or plain `enter`) to convert.\n3. The plaintext lyrics are shown.\n\n| Key / action | Effect |\n|---|---|\n| `enter` | copy to clipboard and quit |\n| click | copy to clipboard (stays open) |\n| `c` | copy to clipboard (stays open) |\n| `↑` `↓` / wheel | scroll |\n| `q` / `esc` | quit |\n\nClipboard access uses `wl-copy` / `wl-paste` (Wayland).\n\n## Tests\n\n```sh\ngo test ./...\n```\n","blobBase":"https://gitlab.com/Lalaggi/AnyLyrics/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/AnyLyrics/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabRes — Ellie (Lalaggi)</title>
+  <meta name="description" content="A Chrome/Chromium extension that automatically re-opens pinned tabs at their base URL when closed." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>TabRes</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/TabRes" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/TabRes" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/TabRes" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/archive.svg" alt="" aria-hidden="true" /> Archived — unmaintained, kept for reference</p>
+    <p class="project-desc">A Chrome/Chromium extension that automatically re-opens pinned tabs at their base URL when closed.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/TabRes" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"TabRes","url":"https://gitlab.com/Lalaggi/TabRes","github":"https://github.com/Lalaggi/TabRes","codeberg":"https://codeberg.org/Lalaggi/TabRes","desc":"A Chrome/Chromium extension that automatically re-opens pinned tabs at their base URL when closed.","archived":true};</script>
+  <script>const README_DATA = {"text":"# TabRes\n\nA lightweight Chrome/Chromium extension that automatically re-opens pinned tabs at their base URL when you close them.\n\n**Source:** [gitlab.com/Lalaggi/TabRes](https://gitlab.com/Lalaggi/TabRes)\n\n## The Problem\n\nYou pin tabs like `claude.ai/chat/abc123`, `gemini.google.com/app/xyz`, or your self-hosted services. When you close them (accidentally or on purpose), you lose your place and have to navigate back manually.\n\n## The Solution\n\nTabRes detects when a pinned tab is closed and instantly re-opens it at a configured base URL. Pin it once, close it freely — it comes back.\n\n## Features\n\n- **Auto-detection** — any tab you pin is automatically tracked, no setup needed\n- **Smart reopening** — tabs reopen at their domain root by default (e.g., `claude.ai/chat/xyz` → `claude.ai/`)\n- **Custom rules** — define regex match/replace pairs for precise control (e.g., `claude.ai/chat/*` → `claude.ai/new`)\n- **Position locking** — set a fixed tab index per rule so tabs always reopen in the same spot\n- **Window-close safe** — won't reopen tabs when you close the entire browser\n- **Sync storage** — rules persist across devices via Chrome sync\n\n## Installation\n\n1. Download or clone this repository\n2. Open Chrome/Chromium and go to `chrome://extensions/`\n3. Enable **Developer mode** (toggle in the top-right corner)\n4. Click **Load unpacked** and select the extension folder\n5. The TabRes icon will appear in your toolbar\n\n## Usage\n\n### Default Behavior\n\nBy default, closing a pinned tab re-opens it at the domain root. Set this to \"Do not reopen\" in the popup if you only want custom rules to trigger.\n\n### Setting Tab Positions\n\n1. Click the TabRes extension icon\n2. In the **Pinned Tabs** section, each tab has an **Idx** (index) field\n3. Enter the position you want (0 = first, 1 = second, etc.)\n4. Changes save automatically\n\n### Custom Rules\n\n1. Click the extension icon\n2. Under **Custom Rules**, click **+ Add**\n3. Fill in:\n   - **Match** — a regex pattern to match the tab URL\n   - **Replace** — the URL to open when matched (supports `${origin}` and `${hostname}` placeholders)\n   - **Idx** — optional fixed position for this rule\n4. Rules are checked in order; the first match wins\n\n#### Example Rules\n\n| Match | Replace | Idx | Effect |\n|-------|---------|-----|--------|\n| `^https://claude\\.ai/chat/` | `https://claude.ai/new` | 1 | Claude chat → new chat at position 1 |\n| `^https://gemini\\.google\\.com/app/` | `https://gemini.google.com/app` | 0 | Gemini session → fresh app at position 0 |\n| `^https://account\\.proton\\.me/` | `https://account.proton.me/switch` | 3 | Proton account → switch page at position 3 |\n\n## How It Works\n\nTabRes listens to Chrome's tab events (`onCreated`, `onUpdated`, `onRemoved`) and maintains an internal map of pinned tabs. When a pinned tab is removed, it resolves the appropriate base URL from your rules (or the default behavior) and creates a new pinned tab at the configured position.\n\nA 500ms deferred check distinguishes between \"user unpinned a tab\" and \"user closed a pinned tab\" — Chrome fires `pinned: false` before `onRemoved` when closing, so the extension waits briefly to see if the tab actually disappears.\n\n## Development\n\nThe extension uses Manifest V3 with a service worker background script.\n\n### Structure\n\n```\n├── manifest.json      # Extension manifest (MV3)\n├── background.js      # Service worker — tab tracking & reopening logic\n├── popup.html         # Settings UI\n├── popup.js           # Settings UI logic\n└── icons/             # Extension icons\n```\n\n### Debugging\n\n1. Go to `chrome://extensions/`\n2. Find TabRes and click **Service Worker**\n3. Check the console for `[TabRes]` prefixed logs\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/TabRes/-/issues\n\n## License\n\nMIT — see [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/TabRes/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/TabRes/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

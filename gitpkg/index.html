@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gitpkg — Ellie (Lalaggi)</title>
+  <meta name="description" content="A minimal Git-based package manager for GitHub, GitLab, and Codeberg that clones, builds, and symlinks executables." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>gitpkg</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/gitpkg" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/gitpkg" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/gitpkg" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/star.svg" alt="" aria-hidden="true" /> Featured project</p>
+    <p class="project-desc">A minimal Git-based package manager for GitHub, GitLab, and Codeberg that clones, builds, and symlinks executables.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/gitpkg" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"gitpkg","url":"https://gitlab.com/Lalaggi/gitpkg","github":"https://github.com/Lalaggi/gitpkg","codeberg":"https://codeberg.org/Lalaggi/gitpkg","desc":"A minimal Git-based package manager for GitHub, GitLab, and Codeberg that clones, builds, and symlinks executables.","flagship":true};</script>
+  <script>const README_DATA = {"text":"# gitpkg\n\nA minimal Git-based package manager for GitHub, GitLab, and Codeberg. It clones repos, builds them, and symlinks executables and desktop files for easy access.\n\n**Source:** [gitlab.com/Lalaggi/gitpkg](https://gitlab.com/Lalaggi/gitpkg)\n\n## Supported Languages\n\n| Language | Toolchain | Notes |\n|----------|-----------|-------|\n| **Makefile** | `make` | Should work for most projects |\n| **Autotools** | `./configure` + `make` | GNU autoconf/automake (`configure`, `Makefile.in`, `configure.ac`) |\n| **CMake** | `cmake` | |\n| **Meson** | `meson` + `ninja` | |\n| **Rust** | `cargo` + `rustc` | |\n| **C / C++** | `gcc` + `build-essential` | |\n| **Go** | `go` | `gc` or `gccgo` also work |\n| **Java / Kotlin** | Gradle / Meson | Work in progress |\n| **Node.js** | `nodejs` | Supports npm, pnpm, yarn (via lockfile / `packageManager`) |\n| **Python** | `pyproject.toml` | Creates a venv and installs the package |\n\nRequires `git` installed as a system package.\n\n> **Note:** sr.ht is not supported. Only GitHub, GitLab, and Codeberg are officially supported.\n\n## Features\n\n- **Auto-build** — detects the build system and builds automatically\n- **Install location** — `~/.local/share/gitpkg/\u003csupplier>_\u003cuser>/repo/\u003ccommit>/`\n- **Symlinks** — executables to `~/.local/bin/` (or `/usr/bin/` with `--system`), `.desktop` files to `~/.local/share/applications/`\n\n## Installation\n\n### Automatic\n\n```bash\ncurl -fsSL \"https://gitlab.com/Lalaggi/gitpkg/-/raw/main/install.sh\" | sh\n```\n\n> ⚠️ **Warning:** `curl | sh` pipes a remote script directly to your shell and can be dangerous. Always read the script first — view it at [install.sh](https://gitlab.com/Lalaggi/gitpkg/-/raw/main/install.sh) or run `curl -fsSL \"https://gitlab.com/Lalaggi/gitpkg/-/raw/main/install.sh\" | less` before executing. This applies to any `curl | sh` install, not just gitpkg.\n\n### Manual\n\n```bash\ngit clone https://gitlab.com/Lalaggi/gitpkg.git\ncd gitpkg\ncargo build --release\n./target/release/gitpkg install Lalaggi/gitpkg --supplier gitlab.com\n```\n\n## Usage\n\n```\ngitpkg \u003ccommand> [args] [flags]\n```\n\n### Commands\n\n| Command | Description |\n|---------|-------------|\n| `install \u003cuser>/\u003crepo>` | Clone, build, and symlink executables |\n| `remove \u003cuser>/\u003crepo>` | Remove a package, its symlinks, and data files |\n| `upgrade [user/repo\\|all]` | Upgrade one or all packages |\n| `update` | Alias for `upgrade` |\n| `list` | List installed packages (commit, build system, size) |\n| `versions \u003cuser>/\u003crepo>` | List installed versions (commits) for a package |\n| `goto \u003cuser>/\u003crepo>` | Print the install path (`--shell` to spawn a shell there) |\n| `clean [user/repo\\|all]` | Remove old versions and temp files |\n| `change-branch \u003cuser>/\u003crepo> \u003cbranch>` | Switch a package to a different branch |\n| `migrate \u003cuser>/\u003crepo>\\|all --to \u003cdest>` | Move packages between suppliers |\n| `config --init` | Write a default config to `~/.config/gitpkg/config.toml` |\n| `help` | Show built-in help |\n\n### Global Flags\n\n| Flag | Description |\n|------|-------------|\n| `-v` | Verbose output |\n| `--supplier \u003cdomain>` | Git supplier (`--provider` / `--host` also work) |\n| `--branch \u003cbranch>` | Clone/switch to a specific branch |\n| `--target \u003cmake-target>` | Build a specific make target |\n| `--flags \"\u003cargs>\"` | Extra args passed to make/cmake (e.g. `\"-j4\"`) |\n| `--submodules` | Init and update git submodules after clone |\n| `--ssh` | Clone via `git@\u003chost>:\u003cuser>/\u003crepo>.git` |\n| `--system` | Symlink to `/usr/bin` (needs superuser) |\n| `--superuser \u003cp>` | Superuser provider: `sudo`, `pkexec`, `doas`, or `auto` |\n\n### Supplier Shortnames\n\n| Shortname | Domain |\n|-----------|--------|\n| `gh`, `github` | `github.com` |\n| `gl`, `gitlab` | `gitlab.com` |\n| `cb`, `codeberg` | `codeberg.org` |\n| `glg`, `gnome`, `gnome-gitlab` | `gitlab.gnome.org` |\n\n### Examples\n\n```bash\ngitpkg install user/repo                              # from GitHub (default)\ngitpkg install user/repo --supplier gitlab.com        # from GitLab\ngitpkg install user/repo --branch stable              # specific branch\ngitpkg install user/repo --ssh --system               # SSH + system symlink\n\ngitpkg migrate Lalaggi/gitpkg --to gitlab.com\ngitpkg migrate all --to gitlab.com\n```\n\n### Conflicts\n\nIf both `github:user/repo` and `codeberg:user/repo` are installed, non-GitHub repos live under `\u003csupplier>_\u003cuser>/repo` (e.g. `codeberg_user/repo`). Use `--supplier` or the prefixed form to disambiguate.\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/gitpkg/-/issues\n\n## License\n\nGPL-3.0 — see [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/gitpkg/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/gitpkg/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

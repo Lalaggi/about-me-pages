@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>semitone — Ellie (Lalaggi)</title>
+  <meta name="description" content="A lightweight GTK4/libadwaita music player for Linux in Vala — gapless GStreamer playback, synced LRC lyrics (13 providers), 6-band equalizer, ReplayGain, playlists, MPRIS. Fork of Gapless/G4Music." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>semitone</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/semitone" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/semitone" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/semitone" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/star.svg" alt="" aria-hidden="true" /> Featured project</p>
+    <p class="project-desc">A lightweight GTK4/libadwaita music player for Linux in Vala — gapless GStreamer playback, synced LRC lyrics (13 providers), 6-band equalizer, ReplayGain, playlists, MPRIS. Fork of Gapless/G4Music.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/semitone" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"semitone","url":"https://gitlab.com/Lalaggi/semitone","github":"https://github.com/Lalaggi/semitone","codeberg":"https://codeberg.org/Lalaggi/semitone","desc":"A lightweight GTK4/libadwaita music player for Linux in Vala — gapless GStreamer playback, synced LRC lyrics (13 providers), 6-band equalizer, ReplayGain, playlists, MPRIS. Fork of Gapless/G4Music.","flagship":true};</script>
+  <script>const README_DATA = {"text":"\u003cimg align=\"left\" alt=\"Semitone\" src=\"assets/app.svg\" width=\"128\" />\n\n# Semitone\n\nA lightweight GTK4/libadwaita music player for Linux, written in Vala. Semitone plays your local music collection with gapless GStreamer playback, synced (LRC) lyrics, a 6-band graphic equalizer, ReplayGain normalization, playlists, and MPRIS media controls — in a fast, adaptive GNOME-friendly interface for desktop, tablet, and mobile.\n\n**Canonical source:** [gitlab.com/Lalaggi/semitone](https://gitlab.com/Lalaggi/semitone) · Mirrors on GitHub and Codeberg · **License:** GPL-3.0-or-later — see [LICENSE](LICENSE)\n\n> **Fork note:** Semitone is a fork of [Gapless](https://github.com/neithern/g4music) (formerly G4Music) by neithern, extended with synced lyrics, an in-app equalizer, and many other improvements. Upstream history is preserved where practical; see release notes in the AppStream metadata for inherited changes.\n\n![Semitone main library view](screenshots/Semitone%20Main.png)\n\nMore in [SCREENSHOTS.md](SCREENSHOTS.md) · Install via [INSTALL.md](INSTALL.md)\n\n## Features\n\n- **Gapless playback** — gapless GStreamer playback (MP3, FLAC, OGG, Opus, M4A, WAV, …), Samba and other remote protocols via GIO\n- **Library** — fast scanning of thousands of files with tag cache and low memory use, grouped/sorted by album/artist/title, full-text search, file-change monitoring\n- **Queue** — editable, persistent play queue with cover art and drag-to-reorder, shuffle and repeat (none/all/one) modes\n- **Playlists** — create, rename, edit, and delete playlists; M3U import/export; drag covers between playlists and other apps\n- **Lyrics** — providers including Local, ReccoBeats (instrumental detection only — no lyrics), LRC.red (was BiniLyrics), Unison, BetterLyrics, LRCLib, NetEase, KuGou, Lyrically (Paxsenix), LyricsPlus (Apple Music, QQ, Deezer, Musixmatch), SimpMusic, Megalobiz, Genius, Musixmatch, synced lyrics with word-by-word highlighting, click-to-seek, auto-scroll with resume delay, auto-select best match, LRC+ v3 multi-voice labels and per-voice colors, TTML import, local .lrc/.lrcplus/.ttml loading and saving\n- **Equalizer** — in-app 6-band graphic equalizer (62 Hz – 10 kHz, −24 dB to +12 dB), persisted per band in GSettings\n- **Audio** — ReplayGain volume normalization (track/album), configurable GStreamer audio sink, audio peak visualizer with custom characters\n- **Controls** — sleep timer (with finish-track option), MPRIS media controls, Discord Rich Presence, background playback, cover rotation, custom CSS, UI scale, and list density options\n- **Visuals** — Gaussian-blurred cover-art background, follows system light/dark mode, adaptive layout for desktop/tablet/mobile with stable bottom-tab navigation (category buttons no longer jump between header and tabs at different window sizes), grid or list views\n\n## Install\n\nSee [INSTALL.md](INSTALL.md) for Flatpak, [gitpkg](https://gitlab.com/Lalaggi/gitpkg), and from-source instructions with per-distro dependencies.\n\n## Semitone vs Gapless / G4Music\n\nSemitone is a fork of Gapless (formerly G4Music by neithern) for listeners who want more than minimal playback.\nIt keeps the upstream strengths — fast library scanning for large collections, gapless GStreamer playback,\nReplayGain, MPRIS, an audio peak visualizer, M3U playlist import/export, and an adaptive GTK4/libadwaita\ninterface — and adds what upstream lacks: word-by-word synced lyrics from multiple providers with click-to-seek\nand LRC+ v3 multi-voice support, an in-app 6-band graphic equalizer, a sleep timer, Discord Rich Presence,\nand a persistent editable queue. It also reworks navigation for accessibility and intuitiveness: upstream\nmoves the music-category buttons between bottom tabs, header shortcuts, and other placements depending on\nwindow size, despite claiming GNOME HIG closeness — Semitone keeps them as stable bottom tabs. If you like\nGapless but miss lyrics, an EQ, or a UI that stays put, Semitone is the drop-in next step.\n\n## Screenshots\n\nSee [SCREENSHOTS.md](SCREENSHOTS.md).\n\n## Documentation\n\n- Lyrics format specs: [docs/](docs/) (`LRCPLUS_SPEC.md`, `LRCPLUS_SPEC_V2.md`, `LRCPLUS_SPEC_V3.md`)\n- AppStream release history: [data/app.metainfo.xml.in](data/app.metainfo.xml.in)\n\n## Reporting issues\n\nPlease report bugs and feature requests on GitLab (the canonical forge; GitHub/Codeberg are read-only mirrors):\n\n\u003chttps://gitlab.com/Lalaggi/semitone/-/issues>\n\n## Keywords\n\ngtk4 music player, libadwaita music player, vala music player, linux music player, gnome music app, gstreamer player, gapless playback, synced lyrics, lrc lyrics, word-by-word lyrics, replaygain, graphic equalizer, mpris, offline music player, lightweight music player, flathub alternative, g4music fork, gapless fork\n","blobBase":"https://gitlab.com/Lalaggi/semitone/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/semitone/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>deterministicmod — Ellie (Lalaggi)</title>
+  <meta name="description" content="A server-side Fabric mod that removes chance from Minecraft by pinning every RandomSource to its lowest value, making the world reproducible." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>deterministicmod</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/deterministicmod" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/deterministicmod" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/deterministicmod" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">A server-side Fabric mod that removes chance from Minecraft by pinning every RandomSource to its lowest value, making the world reproducible.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/deterministicmod" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"deterministicmod","url":"https://gitlab.com/Lalaggi/deterministicmod","github":"https://github.com/Lalaggi/deterministicmod","codeberg":"https://codeberg.org/Lalaggi/deterministicmod","desc":"A server-side Fabric mod that removes chance from Minecraft by pinning every RandomSource to its lowest value, making the world reproducible."};</script>
+  <script>const README_DATA = {"text":"# Deterministic Mod\n\nA server-side Fabric mod that removes chance from Minecraft. Every\n`RandomSource` is pinned to its lowest value, so the world becomes a\nreproducible, extremely literal place: the first loot roll always wins, every\n\"maybe\" block becomes \"always\", lightning picks the same spot, skeleton traps\nalways fire, and so on.\n\nThe goal is \"funny and really cool to look at, but not really good.\"\n\n## Worldgen field notes\n\nSee [docs/WORLDGEN.md](docs/WORLDGEN.md) for the running list of what does and\ndoes not generate, why structures land on grids, and the confirmed\nbottom-of-world fossil lattice.\n\n## What it does\n\n- Pins every vanilla `RandomSource` implementation to its lowest value:\n  - `LegacyRandomSource` and `WorldgenRandom`\n  - `ThreadSafeLegacyRandomSource`\n  - `SingleThreadedRandomSource`\n  - `XoroshiroRandomSource`\n- Pins the `Mth` random helpers (`nextInt`, `nextFloat`, `nextDouble`,\n  `randomBetween`, `randomBetweenInclusive`, `normal`) to their minimum / mean.\n  This also catches random sources supplied by other mods.\n- Replaces `Mth.createInsecureUUID` with a monotonic counter. Without this,\n  every new entity would receive the same UUID once randomness is gone.\n  UUIDs are still formatted as well-formed version-4 UUIDs.\n- Contains no client code. `fabric.mod.json` declares `environment: server`.\n\n## Infinite-loop guards\n\nA few vanilla loops assume randomness eventually changes. With every value\npinned to zero, they spin forever. These are the ones found in 26.1.2, and the\nmod guards them:\n\n| Vanilla loop | Problem | Fix |\n|---|---|---|\n| `NaturalSpawner.spawnMobsForChunkGeneration` | `while (nextFloat() \u003c creatureProbability)` is always true | loop is forced to run exactly once per chunk, so passive animal groups still spawn |\n| `MineshaftPieces$MineShaftCorridor.createChest` | `nextInt(100) == 0` is always true, filling every corridor with overlapping chest minecarts | mineshaft corridor chest/minecart placement is disabled |\n| `EnchantmentHelper.selectEnchantment` | `while (nextInt(50) \u003c= cost)` never ends, and a -0.15 span can drop the cost below every enchantment minimum | the loop is bounded and the cost span is neutralised, so enchantments are still selected |\n| `LivingEntity.knockback` | retries until a random x/z vector is non-zero | a fixed non-zero direction is supplied |\n\nPassive animals now spawn **one group per newly generated chunk**, at the\nchunk's deterministic corner position. Biomes or positions where that is not a\nvalid spawn simply produce nothing, as vanilla would. Breeding and spawn eggs\nwork normally afterward.\n\n## `/locate` guard\n\nDeterministic world generation can make some structures or biomes never\ngenerate. Vanilla `/locate` would then search the world forever and block the\nserver thread. The command is disabled by default and shows:\n\n> `/locate is disabled: deterministic world generation can make some structures or biomes impossible to find, and the search can hang the server forever. Use /gamerule allow_locate_command true to enable it at your own risk.`\n\nOpt in per world (at your own risk) with:\n\n```mcfunction\n/gamerule allow_locate_command true\n```\n\nThis custom rule is registered in the 26.x game-rule registry and defaults to\n`false`.\n\n## Build\n\nRequires the Java version for the target Minecraft (26.x uses Java 25; the\nGradle toolchain picks it up automatically).\n\n```bash\n./gradlew build\n```\n\nOutput: `build/libs/deterministicmod-1.0.0.jar`\n\n## Run a test server\n\n```bash\n./gradlew runServer\n```\n\nThe local `run/` directory is already configured for this project but is\ngitignored:\n\n- `level-type=minecraft:normal` (real terrain, not superflat)\n- `gamemode=creative`, `allow-flight=true`\n- `online-mode=false`\n- `Lalaggi` is OP level 4 with offline UUID\n  `881a7b2b-640b-3f59-90ed-e6491013e8bf`\n\nRebuild first if you changed the source; a server already running keeps the old\njar until it is stopped and started again.\n\nTo force a brand-new world:\n\n```bash\nrm -rf run/world\n```\n\nFor a side-by-side test without disturbing the main server (separate world,\nport, logs and RCON):\n\n```bash\n./gradlew runServer -PserverRunDir=/tmp/opencode/det-run\n```\n\nPut an `eula.txt` and `server.properties` in that directory first, as you would\nfor any dedicated server.\n\n## Versions\n\nThe default target is **26.1.2**. Pick another version at build time:\n\n```bash\n./gradlew build -PmcVersion=26.3\n```\n\nThe matrix lives in `build.gradle`:\n\n| MC | Java | Mappings |\n|---|---|---|\n| 1.21 – 1.21.11 | 21 | official Mojang (remapped) |\n| 26.1 – 26.3 | 25 | none (26.x is unobfuscated) |\n\n26.x uses the plain `fabric-loom` plugin. 1.21.x uses\n`fabric-loom-remap` plus `officialMojangMappings()`. The mixin\n`compatibilityLevel` is generated per target.\n\nOnly **26.1.2** has been boot-tested. Other 26.x rows use the same class\nlayout and should work. 1.21.x vanilla has a few signature differences (for\nexample `LivingEntity.knockback`) and, more importantly, still uses the old\n`GameRules` Key/Value API, so the `/locate` guard lives in\n`src/versions/26/`. A `src/versions/1.21/` overlay implementing the old API is\nneeded before the 1.21.x rows have that guard too; the core random mixins in\n`src/main` are already shared.\n\n### Adding or fixing a version\n\n1. Add a row to `versionMatrix` in `build.gradle` with loader, Java, mapping\n   mode, and any `extraMixins`.\n2. Build with `-PmcVersion=\u003cversion>`.\n3. If a mixin target signature changed, put the version-specific mixin in\n   `src/versions/\u003cfamily or exact version>/java/...` and add its name to\n   `extraMixins` in the matrix. Family overlays (`26`, `1.21`) and exact\n   overlays are both added automatically when they exist.\n\nSee `src/versions/README.md` for the overlay layout.\n","blobBase":"https://gitlab.com/Lalaggi/deterministicmod/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/deterministicmod/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

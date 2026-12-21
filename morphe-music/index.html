@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>morphe-music — Ellie (Lalaggi)</title>
+  <meta name="description" content="Music app patches for Morphe (Amazon Music and more), including fixes for broken dex patches." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>morphe-music</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/morphe-music" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/morphe-music" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/morphe-music" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">Music app patches for Morphe (Amazon Music and more), including fixes for broken dex patches.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/morphe-music" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"morphe-music","url":"https://gitlab.com/Lalaggi/morphe-music","github":"https://github.com/Lalaggi/morphe-music","codeberg":"https://codeberg.org/Lalaggi/morphe-music","desc":"Music app patches for Morphe (Amazon Music and more), including fixes for broken dex patches."};</script>
+  <script>const README_DATA = {"text":"# morphe-music\n\nMusic app patches for [Morphe](https://morphe.software) — starting with Amazon Music, with more apps planned.\n\n**Source:** [gitlab.com/Lalaggi/morphe-music](https://gitlab.com/Lalaggi/morphe-music)\n\nThis repo started from the Amazon Music patches in [De-Vanced](https://github.com/RookieEnough/De-Vanced) (a migration of [ReVanced patches](https://gitlab.com/ReVanced/revanced-patches)), with a fix for the \"Skip ads\" patch that produced an unverifiable dex file (a corrupted `GetNextEntityInput.currentEntityReferenceId` field with `public`/`private`/`final` all set). See [BytecodeUtils.kt](patches/src/main/kotlin/app/morphe/util/BytecodeUtils.kt).\n\nMore apps (Apple Music, Spotify, SoundCloud, …) will be added over time — see [docs/ADDING_APPS.md](docs/ADDING_APPS.md).\n\n## Supported Apps\n\n| App | Package | Patches |\n|-----|---------|---------|\n| Amazon Music | `com.amazon.mp3` | Skip ads · Unlock Unlimited · Unlimited track skipping · Prevent log upload · Rename shared permissions |\n\n## Building\n\nRequires access to the Morphe GitHub Packages registry (`morphe-patcher` + Gradle plugin). See the [Morphe setup docs](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_1_setup.md) — a PAT with `read:packages` in `~/.gradle/gradle.properties` as `gpr.user`/`gpr.key`.\n\n```bash\n./gradlew :patches:buildAndroid\n```\n\nBundle output: `patches/build/libs/patches-*.mpp`.\n\n## Usage\n\nAdd this repo as a patch source in Morphe:\n\n- One-click: https://morphe.software/add-source?github=Lalaggi/morphe-music\n- Manual: add `https://gitlab.com/Lalaggi/morphe-music` as a source\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/morphe-music/-/issues\n\n## License\n\nGPL-3.0 with additional Section 7 terms — see [LICENSE](LICENSE) and [NOTICE](NOTICE).\n","blobBase":"https://gitlab.com/Lalaggi/morphe-music/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/morphe-music/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

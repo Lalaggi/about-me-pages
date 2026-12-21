@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonkeyPuzzle — Ellie (Lalaggi)</title>
+  <meta name="description" content="Ternary-quantizing Qwen4-35B-A3B to run fully resident in 12 GB of VRAM; code, docs and datasets (weights on Hugging Face)." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>MonkeyPuzzle</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/MonkeyPuzzle" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/MonkeyPuzzle" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/MonkeyPuzzle" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">Ternary-quantizing Qwen4-35B-A3B to run fully resident in 12 GB of VRAM; code, docs and datasets (weights on Hugging Face).</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/MonkeyPuzzle" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"MonkeyPuzzle","url":"https://gitlab.com/Lalaggi/MonkeyPuzzle","github":"https://github.com/Lalaggi/MonkeyPuzzle","codeberg":"https://codeberg.org/Lalaggi/MonkeyPuzzle","desc":"Ternary-quantizing Qwen4-35B-A3B to run fully resident in 12 GB of VRAM; code, docs and datasets (weights on Hugging Face)."};</script>
+  <script>const README_DATA = {"text":"# SquishML — MonkeyPuzzle\n\n> **Looking for model files?** See [Hugging Face](https://huggingface.co/MonkeyPuzzle/MonkeyPuzzle-Qwen4-35B-PTQ1.0-Ternary) — the GGUF weights and model card live there (no code).\n>\n> **Looking for code?** You're in the right place: [GitLab](https://gitlab.com/Lalaggi/MonkeyPuzzle) — this repo contains code, docs, and the datasets/calibration tensors under `data/`. No GGUF files, no `.env`; `models/`, `results/`, `runs/` and `third_party/` are gitignored local artefacts.\n\n*MonkeyPuzzle* (Araucaria araucana) is the codename for the quantized\nartifact: like a bonsai, but spikier and far less tame. The 35B-A3B MoE\ntrunk + 20B n-gram engram table does not behave like the dense models\nPrismML's Bonsai pipeline was built for.\n\nGoal: make **Qwen4-35B-A3B** (`Qwen/Qwen4-35B-A3B`, released 2026-12-04) run\n**fully resident in 12 GB of VRAM** (RTX 3060, 12288 MiB) at as high quality as\nwe can manage, using Bonsai-style ternary (1.58-bit-class) quantization:\nper-weight codes in {-1, 0, +1}, one FP16 scale per 128 weights, and a\nHadamard rotation folded into the weights.\n\nStatus: **complete** — MonkeyPuzzle v5 (GPTQ ternary + trace calibration +\nblockwise scale distillation ×2 + lesion-guided mixed precision) is the final\nartifact (`models/monkeypuzzle-35b-a3b-00001-of-00002.gguf`, engram table as\nsplit part 2 via symlink). Headline numbers (RTX 3060): WikiText-2 PPL 9.32\n(IQ2_XS: 6.69), GSM8K-250 171/250 with extractor-v2 (156 raw), HumanEval-164\n92/164 (56%), ~65–80 tok/s decode, 9.6 GB VRAM delta at 8k context with the\nmain trunk fully resident (engram table streamed from SSD/CPU, Option F).\nFull history and reasoning: `docs/FEASIBILITY.md`, `docs/RESEARCH.md`,\n`docs/RESULTS.md`, `docs/DESIGN.md`.\n\n## Running MonkeyPuzzle\n\nRequires the patched PrismML llama.cpp fork (`docs/PRISM_PATCH.md` — two\nsmall patches: `qwen4exp` Hadamard allowlist + `qwen4` vocab preset).\nThe CUDA build used for all measurements is in\n`third_party/prism-llama/build-cuda/bin/`. To rebuild from scratch:\nclone PrismML-Eng/llama.cpp (branch `prism`), apply the two patches in\n`docs/PRISM_PATCH.md`, then\n`cmake -S . -B build-cuda -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DLLAMA_CURL=OFF && cmake --build build-cuda -j$(nproc)`.\n\nArtifacts (downloaded into `models/` — weights are hosted on Hugging\nFace, not in this repo):\n\n```bash\nhf download MonkeyPuzzle/MonkeyPuzzle-Qwen4-35B-PTQ1.0-Ternary --local-dir models\n```\n\nThis fetches both shards (~20.5 GB total). `results/`, `runs/`\nand `third_party/` are likewise local-only (see `.gitignore`), and\neval outputs are summarised in `docs/RESULTS.md`. The datasets and\ncalibration tensors under `data/` are tracked in this repo — see\n`data/README.md` for the provenance of each file and the scripts that\nregenerate them.\n\nArtifacts (in `models/`):\n\n- `monkeypuzzle-35b-a3b-00001-of-00002.gguf` — main trunk (PTQ1_0 ternary\n  experts/attention + F16 ssm_out/attn_output/shared-expert + Q4_0\n  embed/head), 9.6 GB\n- `monkeypuzzle-35b-a3b-00002-of-00002.gguf` → symlink to\n  `engram-iq4_nl.gguf` — the n-gram embedding table (IQ4_NL, 11.5 GB on\n  disk, lazily read from SSD/CPU; see `--lazy-mode`/`-ot` below)\n\nChat (all main-trunk layers on GPU, 8k context):\n\n```bash\nthird_party/prism-llama/build-cuda/bin/llama-cli \\\n  -m models/monkeypuzzle-35b-a3b-00001-of-00002.gguf \\\n  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \\\n  -ngl 999 -c 8192\n```\n\nServer (OpenAI-compatible API at http://127.0.0.1:8080):\n\n```bash\nthird_party/prism-llama/build-cuda/bin/llama-server \\\n  -m models/monkeypuzzle-35b-a3b-00001-of-00002.gguf \\\n  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \\\n  -ngl 999 -c 8192 -np 1 --port 8080\n```\n\nNotes: `-ot per_layer_token_embd=CPU` keeps the engram table off VRAM\n(Option F — the one deliberate exception to \"fully in VRAM\"; removing it\nwithout the override loads 11.5 GB of table and will OOM). Sampling:\nthinking mode `temp 1.0, top_p 0.95, top_k 20, min_p 0`; non-thinking\n`temp 0.7, top_p 0.80, presence_penalty 1.5`. VRAM at 32k context is\n~10.1 GB delta — fits, but exits less headroom for the desktop compositor.\n\n## Layout\n\n| Path | What |\n|---|---|\n| `GOALS.md` | What success looks like, in measurable terms |\n| `TASKS.md` | Phased task list with exit criteria |\n| `docs/RESEARCH.md` | What we verified about the model, Bonsai, OpenBonsai, Unsloth, llama.cpp |\n| `docs/DESIGN.md` | Proposed design (formats, runtime changes, quantizer, training) |\n| `docs/FEASIBILITY.md` | Honest verdict + decision gate for the user |\n| `scripts/budget.py` | VRAM/size budget calculator (reproduces the numbers in the docs) |\n| `scripts/param_counts.py` | Exact per-category parameter counts from HF safetensors headers |\n| `src/squishml/ternary.py` | Prototype: Hadamard rotation, ternary RTN, PTQ1_0 codec (numpy) |\n| `tests/` | Tests for the prototype (run: `python3 -m pytest tests -q` or `python3 tests/test_ternary.py`) |\n| `third_party/` | Research clones (OpenBonsai, Prism llama.cpp fork, upstream llama.cpp). Not our code. |\n\n## Hardware (this machine, verified 2026-12-09)\n\n- GPU: RTX 3060, 12288 MiB, compute cap 8.6, driver 620.85.02\n- CPU: Ryzen 7 3700X, 16 threads; RAM 39 GiB (+27 GiB swap); disk 414 GB free\n- Toolchain: CUDA 13.5, gcc 16, cmake 4.5, Python 3.14 (system), `uv` available\n  (no torch installed yet — Phase 1 sets up a venv)\n\n## Key numbers (details in `docs/RESEARCH.md` / `scripts/budget.py`)\n\n- Total model: 56.82B params BF16 = 113.6 GB. Headline \"35B\" excludes the\n  20.48B n-gram embedding table (\"engram\"), the 0.86B MTP head, and the\n  0.45B vision tower.\n- Text-only ternary (drop engram + vision, keep MTP), PTQ1_0 @1.75 bpw:\n  **7.85 GB** of weights → fits 12 GB with KV cache + overhead at moderate context.\n- Q2_0 (upstream group-64, 2.25 bpw) same set: **10.10 GB** → borderline.\n- 1-bit-class (~1.125 bpw): **~5.0 GB** → comfortable, worse quality.\n\n## License\n\nApache-2.0 — see [LICENSE](LICENSE). The vendored OpenBonsai code under\n`src/openbonsai/` is also Apache-2.0 (see `src/openbonsai/NOTICE.vendored`).\n","blobBase":"https://gitlab.com/Lalaggi/MonkeyPuzzle/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/MonkeyPuzzle/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuaPackage — Ellie (Lalaggi)</title>
+  <meta name="description" content="A Lua bytecode compiler and packager that bundles Lua into a self-extracting C project." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>LuaPackage</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/LuaPackage" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/LuaPackage" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/LuaPackage" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/archive.svg" alt="" aria-hidden="true" /> Archived — unmaintained, kept for reference</p>
+    <p class="project-desc">A Lua bytecode compiler and packager that bundles Lua into a self-extracting C project.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/LuaPackage" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"LuaPackage","url":"https://gitlab.com/Lalaggi/LuaPackage","github":"https://github.com/Lalaggi/LuaPackage","codeberg":"https://codeberg.org/Lalaggi/LuaPackage","desc":"A Lua bytecode compiler and packager that bundles Lua into a self-extracting C project.","archived":true};</script>
+  <script>const README_DATA = {"text":"# LuaPackage\n\nA Lua bytecode compiler and packager that bundles Lua and other assets into a self-extracting C project.\n\n**Source:** [gitlab.com/Lalaggi/LuaPackage](https://gitlab.com/Lalaggi/LuaPackage)\n\n## Features\n\n- **Lua compilation** — compiles `.lua` files to bytecode via `lua_dump` in memory\n- **Asset bundling** — packages any file type (Lua bytecode + raw binaries) into a tar archive\n- **Self-extracting header** — generates `build/binary.h` containing the archive as a C byte array for embedding\n\n## Dependencies\n\n- **C compiler** — `gcc`\n- **Lua** — `liblua` + headers (`lua5.4-dev` / `lua-devel`)\n- **Libraries** — `libtar`, `zlib`\n\n**Arch Linux:**\n```bash\nsudo pacman -S gcc lua libtar zlib\n```\n\n**Debian/Ubuntu:**\n```bash\nsudo apt install gcc liblua5.4-dev libtar-dev zlib1g-dev\n```\n\n**Fedora:**\n```bash\nsudo dnf install gcc lua-devel libtar-devel zlib-devel\n```\n\n## Installation\n\n### Recommended: [gitpkg](https://gitlab.com/Lalaggi/gitpkg)\n\n```bash\ngitpkg install Lalaggi/LuaPackage --supplier gitlab.com\n```\n\n### From Source\n\n```bash\ngit clone https://gitlab.com/Lalaggi/LuaPackage.git\ncd LuaPackage/src\nmake\n```\n\n## Usage\n\n1. Put files to package in `include/` (`.lua` files are compiled to bytecode, others stored raw).\n2. Generate the header:\n\n```bash\ncd src && make && cd ..\n./build/pack_to_header\n```\n\n3. Include `build/binary.h` in any C project to create a self-extracting executable:\n\n```bash\ngcc ./src/includedC.c -I./build -o ./build/includedC\n./build/includedC   # extracts to ./\n```\n\n### Make targets\n\n| Target | Description |\n|--------|-------------|\n| `make` | Build `pack_to_header` |\n| `make run` | Build and generate `binary.h` |\n| `make extractor` | Build the tar extractor tool |\n| `make check-deps` | Verify dependencies |\n| `make clean` | Remove build artifacts |\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/LuaPackage/-/issues\n\n## License\n\nMIT — see [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/LuaPackage/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/LuaPackage/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

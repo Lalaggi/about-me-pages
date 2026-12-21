@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fasttest — Ellie (Lalaggi)</title>
+  <meta name="description" content="A fast terminal-based internet speed test CLI written in Go, with a live TUI and JSON output." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>fasttest</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/fasttest" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/fasttest" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/fasttest" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/star.svg" alt="" aria-hidden="true" /> Featured project</p>
+    <p class="project-desc">A fast terminal-based internet speed test CLI written in Go, with a live TUI and JSON output.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/fasttest" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"fasttest","url":"https://gitlab.com/Lalaggi/fasttest","github":"https://github.com/Lalaggi/fasttest","codeberg":"https://codeberg.org/Lalaggi/fasttest","desc":"A fast terminal-based internet speed test CLI written in Go, with a live TUI and JSON output.","flagship":true};</script>
+  <script>const README_DATA = {"text":"# fasttest\n\nA fast, terminal-based internet speed test CLI written in Go. Measures download,\nupload, and latency using a variety of backends, with a live TUI progress view\nor plain JSON output for scripting.\n\n**Source:** [gitlab.com/Lalaggi/fasttest](https://gitlab.com/Lalaggi/fasttest)\n\n![fasttest running a speed test](screenshots/Fasttest%20Running.png)\n\n![fasttest results](screenshots/Fasttest%20Results.png)\n\n## Features\n\n- **Multiple backends** — Cloudflare, Fast.com, Internet Speed Test, and iperf3\n- **Live TUI** — a smooth animated progress spinner powered by [Bubble Tea](https://github.com/charmbracelet/bubbletea)\n- **JSON output** — `--json` flag for machine-readable results\n- **Selective tests** — run download, upload, or latency independently\n- **Early termination** — the test ends automatically once throughput stabilizes, instead of always running the full duration\n- **Multi-server parallelism** — spread tests across multiple servers for higher accuracy\n\n## Backends\n\n| Backend        | Download | Upload | Latency | Notes                                            |\n| -------------- | -------- | ------ | ------- | ------------------------------------------------ |\n| `cloudflare`   | HTTP GET | HTTP POST | HTTP RTT | Default. No external dependencies.               |\n| `fastcom`      | HTTP GET | HTTP POST | HTTP RTT | Uses Netflix's Fast.com infrastructure.          |\n| `internetspeedtest` | HTTP GET | HTTP POST | HTTP RTT | Uses the Internet Speed Test service.         |\n| `iperf3`       | iperf3 `-R` | iperf3 | TCP dial | Requires the `iperf3` binary in `$PATH`. Many public servers reject uploads. |\n| `librespeed`  | HTTP GET | HTTP POST | HTTP RTT | Uses the LibreSpeed speed test service. |\n\n## Installation\n\n### From source\n\n```sh\ngo install gitlab.com/Lalaggi/fasttest@latest\n```\n\n### Build locally\n\n```sh\ngo build -o fasttest .\n```\n\n> The project uses [`just`](https://github.com/casey/just). Available recipes:\n> `build`, `install`, `test`, `lint`, `run`, `clean`.\n\n## Usage\n\n```\nfasttest [flags]\n```\n\n### Flags\n\n| Flag               | Shortcut | Default      | Description                                         |\n| ------------------ | -------- | ------------ | --------------------------------------------------- |\n| `--backend`        | `-b`     | `cloudflare` | Backend to use (`cloudflare`, `fastcom`, `internetspeedtest`, `iperf3`) |\n| `--download-only`  |          |              | Measure download speed only                         |\n| `--upload-only`    |          |              | Measure upload speed only                           |\n| `--ping-only`      |          |              | Measure latency only                                |\n| `--duration`       |          | `20s`        | Maximum test duration                               |\n| `--servers`        | `-s`     | `5`          | Number of test servers to use                       |\n| `--json`           |          |              | Output results as JSON                              |\n| `--verbose`        | `-v`     |              | Show detailed progress output                       |\n\n### Examples\n\nRun a full test with the default backend:\n\n```sh\nfasttest\n```\n\nUse a specific backend:\n\n```sh\nfasttest -b fastcom\n```\n\nMeasure latency only:\n\n```sh\nfasttest --ping-only\n```\n\nDownload speed only, with JSON output and a 10-second duration:\n\n```sh\nfasttest --download-only --json --duration 10s\n```\n\nVerbose mode with detailed per-sample progress:\n\n```sh\nfasttest -v --servers 10\n```\n\n### Example output\n\n```\nUsing cloudflare backend...\nInitializing...\nDiscovering servers...\n  ⟳ Download... 847.23 Mbps\n  ✓ Download ✓ 902.45 Mbps\n  ⟳ Upload... 45.67 Mbps\n  ✓ Upload ✓ 48.12 Mbps\n\nDownload    902.45 Mbps\nUpload      48.12 Mbps\nLatency     12.3 ms\nServer      San Francisco, US\nASN         AS13335 Cloudflare, Inc.\n```\n\n### JSON output\n\n```json\n{\n  \"download_mbps\": 902.45,\n  \"upload_mbps\": 48.12,\n  \"latency\": 12300000,\n  \"server_ip\": \"1.2.3.4\",\n  \"location\": \"San Francisco, US\",\n  \"asn\": \"AS13335 Cloudflare, Inc.\"\n}\n```\n\n## How it works\n\n1. **Init** — the backend fetches client information (IP, ASN, location) via a trace\n   endpoint.\n2. **Server discovery** — the backend returns a list of servers sorted by latency.\n3. **Measurement** — download and upload tests run in parallel goroutines against\n   the selected servers. Throughput is sampled every 200 ms.\n4. **Early termination** — once the test has run for at least 10 seconds and the\n   instantaneous rate stays within 5% of the running average for 15 consecutive\n   samples (~3 s), the test finishes early. Otherwise it runs until the configured\n   duration elapses.\n\n## Dependencies\n\n- **Go 1.26+**\n- **iperf3 binary** (only when using the `iperf3` backend)\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/fasttest/-/issues\n\n## License\n\nThis project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.\n","blobBase":"https://gitlab.com/Lalaggi/fasttest/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/fasttest/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

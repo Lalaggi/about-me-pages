@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarpAFK — Ellie (Lalaggi)</title>
+  <meta name="description" content="A Paper plugin for WarpMC that lets you log out and leave a bot in your place to stay AFK, with timeout and auto-restore after restarts." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>WarpAFK</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/warp-afk" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/warp-afk" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/warp-afk" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+    <p class="project-desc">A Paper plugin for WarpMC that lets you log out and leave a bot in your place to stay AFK, with timeout and auto-restore after restarts.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/warp-afk" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"WarpAFK","url":"https://gitlab.com/Lalaggi/warp-afk","github":"https://github.com/Lalaggi/warp-afk","codeberg":"https://codeberg.org/Lalaggi/warp-afk","desc":"A Paper plugin for WarpMC that lets you log out and leave a bot in your place to stay AFK, with timeout and auto-restore after restarts."};</script>
+  <script>const README_DATA = {"text":"# WarpAFK — Unplugged-AFK port for WarpMC\n\nPort of [sakura-ryoko/unplugged-afk](https://github.com/sakura-ryoko/unplugged-afk) as a **WarpMC Paper plugin** using the native `FakePlayer API` (`org.purpurmc.purpur.player.FakePlayer`).\n\n> Upstream is Fabric + Mixins (LGPL-3.0). This port is a clean-room Paper plugin that *calls* `FakePlayerFactory` — no mixin code copied. Config semantics kept compatible with upstream's `unplugged_afk.json`.\n\n## Features (upstream parity)\n\n- **Go unplugged:** `/unplug [duration] [reason]` — disconnect yourself, leave a bot (same UUID/name/skin/pos). Default 129600m = 90 days like upstream. Also `/afk` alias (toggleable).\n- **Admin:** `/unplugged-admin spawn \u003cplayer> [duration] [reason]`, `kick`, `info`, `list [players|unplugged|all]`, `save`, `reload`, `purge`, `set`, `help`\n- **Persistence:** Active bots saved to `plugins/WarpAFK/unplugged.json` with inventory/gamemode/health and restored on restart (timeout adjusted for downtime). Real login always wins — bot is evicted via `ServerLoginPacketListenerImpl`.\n- **Options:** `disable-damage`, `hide-player` + `hide-from-ops` (per-viewer, like upstream), `reset-health-on-death`\n- **Messages:** MiniMessage broadcast templates, `hide-join-leave`, `display-duration`, `display-return-feedback`, kick message\n- **Compat:** Pl3xMap / BlueMap / Dynmap / squaremap via `Bukkit.getOnlinePlayers()` + world players — bots appear in tab and on maps when not hidden. Skins preserved via `GameProfile` textures. Chunk loading via `RegionizedPlayerChunkLoader` (with fallback plugin tickets).\n\n## Commands\n\n### Player\n- `/unplug [minutes|duration] [reason]` — leave a bot and disconnect. Duration parser supports `30m`, `4h`, `1d`, `1d2h30m`, `90s`. Requires `warpmc.afk.unplug`.\n\n### Admin (`warpmc.afk.admin`)\n- `/unplugged-admin` — about\n- `save` / `reload` / `purge`\n- `spawn \u003cplayer> [duration] [reason]` — spawn for online or offline player\n- `kick \u003cplayer|uuid>`\n- `info [player|uuid]` — detailed bot debug (respects `reduced-list-debug-info`)\n- `list [players|unplugged|all]` — `players`/`all` require `advanced-admin-options`\n- `set \u003ckey> \u003cvalue>` — requires `advanced-admin-options`\n\n## Building\n\nRequires WarpMC jars in local maven (from parent build):\n\n```bash\n# from warpMC root:\n./gradlew publishToMavenLocal\n# then in warp-afk:\n./gradlew buildPluginJar\n# -> build/libs/warp-afk-*.jar\n```\n\n## Configuration\n\n`plugins/WarpAFK/config.yml` mirrors upstream — see `src/main/resources/config.yml` and upstream [CONFIG.md](https://github.com/sakura-ryoko/unplugged-afk/blob/master/CONFIG.md):\n\n```yaml\nmain:\n  enabled: true\n  debug: false\n  reduced-list-debug-info: true\n  advanced-admin-options: false\nunplugged:\n  default-timeout-minutes: 129600\n  reset-health-on-death: true\n  disable-damage: false\n  hide-player: false\n  hide-from-ops: false\ncommands:\n  enable-unplug: true\n  enable-afk: true\nmessages:\n  broadcast: false\n  hide-join-leave: false\n  display-duration: false\n  display-return-feedback: false\n  kick-message: \"\u003cgold>Your player will be AFK\"\n```\n\n## How it works\n\nSpawning snapshots pos/inventory/health/effects *before* `FakePlayerBuilder.spawn()` to avoid 0,0,0 and starter-kit bugs, then copies to the bot. WarpMC's `FakeServerPlayer` is a full `ServerPlayer` with `FakeConnection`/`FakePacketListener`; it ticks, takes damage (or not), respawns, and fires `PlayerJoinEvent`/`PlayerQuitEvent`. Regionized chunk loader now supports fakes so farms stay ticking.\n\n## License\n\nLGPL-3.0-only, same as upstream [unplugged-afk](https://github.com/sakura-ryoko/unplugged-afk), whose config semantics and feature set this port is derived from. See [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/warp-afk/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/warp-afk/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>

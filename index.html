@@ -36,7 +36,7 @@
 
   <main>
     <section class="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects on GitLab</h2>
+      <h2 id="projects-heading">Projects</h2>
       <div class="grid" id="project-grid"></div>
     </section>
   </main>
@@ -47,51 +47,81 @@
     <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
   </footer>
 
+  <script src="assets/projects.js"></script>
   <script>
-    const projects = [
-      { name: "312", url: "https://gitlab.com/Lalaggi/312", desc: "A script for encoding and decoding 312/Test Radio codes." },
-      { name: "AnyLyrics", url: "https://gitlab.com/Lalaggi/AnyLyrics", desc: "A tiny Go terminal tool that converts pasted lyric files (LRC, LRC+, ELRC, TTML, plain text) to plain text and copies them to the Wayland clipboard." },
-      { name: "ariagui", url: "https://gitlab.com/Lalaggi/ariagui", desc: "A lightweight GTK4/libadwaita GUI frontend for the aria2 download manager, written in Vala.", paused: true },
-      { name: "B3-PvP", url: "https://gitlab.com/Lalaggi/B3-PvP", desc: "A PvP-focused Minecraft shaderpack based on Base-330, with fullbright, motion blur, custom block highlights, and enhanced water for competitive gameplay (Iris/OptiFine).", flagship: true },
-      { name: "deterministicmod", url: "https://gitlab.com/Lalaggi/deterministicmod", desc: "A server-side Fabric mod that removes chance from Minecraft by pinning every RandomSource to its lowest value, making the world reproducible." },
-      { name: "dropship-filters", url: "https://gitlab.com/Lalaggi/dropship-filters", desc: "An adblock filter list that removes sketchy dropship retailers (Temu, Shein, AliExpress, and more) from search results and blocks their trackers.", flagship: true },
-      { name: "fasttest", url: "https://gitlab.com/Lalaggi/fasttest", desc: "A fast terminal-based internet speed test CLI written in Go, with a live TUI and JSON output.", flagship: true },
-      { name: "femboysay", url: "https://gitlab.com/Lalaggi/femboysay", desc: "cowsay-style speech bubbles with a femboy, written in Go." },
-      { name: "filebin", url: "https://gitlab.com/Lalaggi/filebin", desc: "A CLI tool to upload files to filebin.net, written in Rust." },
-      { name: "flatpak-repo", url: "https://gitlab.com/Lalaggi/flatpak-repo", desc: "A personal Flatpak repository hosting app builds." },
-      { name: "gitpkg", url: "https://gitlab.com/Lalaggi/gitpkg", desc: "A minimal Git-based package manager for GitHub, GitLab, and Codeberg that clones, builds, and symlinks executables.", flagship: true },
-      { name: "ImagePromptBench", url: "https://gitlab.com/Lalaggi/imagepromptbench", desc: "An LLM benchmark for scoring models on prompt-writing for image models (write, improve, convert, expand, condense and reword)." },
-      { name: "LuaPackage", url: "https://gitlab.com/Lalaggi/LuaPackage", desc: "A Lua bytecode compiler and packager that bundles Lua into a self-extracting C project.", archived: true },
-      { name: "MonkeyPuzzle", url: "https://gitlab.com/Lalaggi/MonkeyPuzzle", desc: "Ternary-quantizing Qwen4-35B-A3B to run fully resident in 12 GB of VRAM; code, docs and datasets (weights on Hugging Face)." },
-      { name: "morphe-music", url: "https://gitlab.com/Lalaggi/morphe-music", desc: "Music app patches for Morphe (Amazon Music and more), including fixes for broken dex patches." },
-      { name: "MuseID", url: "https://gitlab.com/Lalaggi/MuseID", desc: "A local, offline music intelligence tool that estimates key, genre, tempo, time signature, mood, instruments, and chords from audio files using pretrained ML models.", flagship: true },
-      { name: "Nexus", url: "https://gitlab.com/Lalaggi/nexus", desc: "A self-hosted, single-user ChatGPT replacement built around NVIDIA Nemotron 3.5 VL Super, with tool calling, local SearXNG web search, and an isolated Linux sandbox.", flagship: true },
-      { name: "NoString", url: "https://gitlab.com/Lalaggi/NoString", desc: "A client-side Fabric mod mitigating MC-265322, the sign-translation/anvil-rename information leak, built for Minecraft 1.21 through 26.3." },
-      { name: "quill-grammar", url: "https://gitlab.com/Lalaggi/quill-grammar", desc: "Installs tree-sitter grammar .wasm files (and queries) for the Quill editor." },
-      { name: "searxng-opencode", url: "https://gitlab.com/Lalaggi/searxng-opencode", desc: "A local, keyless SearXNG instance used by the OpenCode assistant for private web search when the built-in search fails." },
-      { name: "semitone", url: "https://gitlab.com/Lalaggi/semitone", desc: "A lightweight GTK4/libadwaita music player for Linux in Vala — gapless GStreamer playback, synced LRC lyrics (13 providers), 6-band equalizer, ReplayGain, playlists, MPRIS. Fork of Gapless/G4Music.", flagship: true },
-      { name: "Streamline", url: "https://gitlab.com/Lalaggi/Streamline", desc: "A simple GTK4/libadwaita video transcoder written in Rust, powered by ffmpeg." },
-      { name: "TabRes", url: "https://gitlab.com/Lalaggi/TabRes", desc: "A Chrome/Chromium extension that automatically re-opens pinned tabs at their base URL when closed.", archived: true },
-      { name: "Velox", url: "https://gitlab.com/Lalaggi/Velox", desc: "A GTK4/libadwaita media downloader written in Vala, with SponsorBlock and playlist support.", flagship: true },
-      { name: "warpMC", url: "https://gitlab.com/Lalaggi/warpMC", desc: "A fast Purpur fork for Minecraft 26.1.2 with faster world generation, lower memory usage, and server-side Fake Players for AFK/bots.", flagship: true },
-      { name: "WarpAFK", url: "https://gitlab.com/Lalaggi/warp-afk", desc: "A Paper plugin for WarpMC that lets you log out and leave a bot in your place to stay AFK, with timeout and auto-restore after restarts." },
-      { name: "WayClicker", url: "https://gitlab.com/Lalaggi/WayClicker", desc: "A Wayland auto-clicker with a GTK4/libadwaita GUI using the Linux uinput subsystem.", paused: true },
-      { name: "ytm-sync", url: "https://gitlab.com/Lalaggi/ytm-sync", desc: "Sync your YouTube Music library to local Opus files, with embedded metadata and playlists." }
-    ];
+    const projects = window.PROJECTS;
 
     const grid = document.getElementById("project-grid");
+    const hosts = [
+      { key: "url", label: "GitLab", icon: "assets/gitlab.svg" },
+      { key: "github", label: "GitHub", icon: "assets/github.svg" },
+      { key: "codeberg", label: "Codeberg", icon: "assets/codeberg.svg" },
+    ];
+    const arrowSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path class="details-arrow-path" d="M4 10.5h8.5V5L20 12l-7.5 7v-5.5H4Z" transform="rotate(-45 12 12)"/></svg>`;
+
     projects.forEach(p => {
-      const card = document.createElement("a");
+      const card = document.createElement("article");
       card.className = "card" + (p.archived ? " archived" : "") + (p.paused ? " paused" : "");
-      card.href = p.url;
-      card.target = "_blank";
-      card.rel = "noopener";
-      const icons = [];
-      if (p.flagship) icons.push(`<img class="card-icon" src="assets/star.svg" alt="Featured" title="Featured project" />`);
-      if (p.archived) icons.push(`<img class="card-icon" src="assets/archive.svg" alt="Archived" title="Archived — unmaintained, kept for reference" />`);
-      if (p.paused) icons.push(`<img class="card-icon" src="assets/pause.svg" alt="Paused" title="Paused — on break, will continue later" />`);
-      const iconsHtml = icons.length ? `<span class="card-icons">${icons.join("")}</span>` : "";
-      card.innerHTML = `${iconsHtml}<h3>${p.name}</h3><p>${p.desc}</p><span class="card-link">View on GitLab →</span>`;
+
+      const status = [];
+      if (p.flagship) status.push({ src: "assets/star.svg", alt: "Featured", title: "Featured project" });
+      if (p.archived) status.push({ src: "assets/archive.svg", alt: "Archived", title: "Archived — unmaintained, kept for reference" });
+      if (p.paused) status.push({ src: "assets/pause.svg", alt: "Paused", title: "Paused — on break, will continue later" });
+      if (status.length) {
+        const icons = document.createElement("span");
+        icons.className = "card-icons";
+        status.forEach(s => {
+          const img = document.createElement("img");
+          img.className = "card-icon";
+          img.src = s.src; img.alt = s.alt; img.title = s.title;
+          icons.appendChild(img);
+        });
+        card.appendChild(icons);
+      }
+
+      const heading = document.createElement("h3");
+      const titleLink = document.createElement("a");
+      titleLink.className = "card-title-link";
+      titleLink.href = `${p.name}/`;
+      titleLink.textContent = p.name;
+      heading.appendChild(titleLink);
+      card.appendChild(heading);
+
+      const desc = document.createElement("p");
+      desc.textContent = p.desc;
+      card.appendChild(desc);
+
+      const footer = document.createElement("div");
+      footer.className = "card-footer";
+
+      const hostLinks = document.createElement("div");
+      hostLinks.className = "host-links";
+      hosts.forEach(h => {
+        if (!p[h.key]) return;
+        const a = document.createElement("a");
+        a.className = "host-link";
+        a.href = p[h.key];
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.title = h.label;
+        a.setAttribute("aria-label", `View ${p.name} on ${h.label}`);
+        const img = document.createElement("img");
+        img.src = h.icon; img.alt = ""; img.setAttribute("aria-hidden", "true");
+        img.width = 18; img.height = 18;
+        a.appendChild(img);
+        hostLinks.appendChild(a);
+      });
+      footer.appendChild(hostLinks);
+
+      const detailsLink = document.createElement("a");
+      detailsLink.className = "details-btn";
+      detailsLink.href = `${p.name}/`;
+      detailsLink.setAttribute("aria-label", `More details about ${p.name}`);
+      detailsLink.title = "More details";
+      detailsLink.innerHTML = arrowSvg;
+      footer.appendChild(detailsLink);
+
+      card.appendChild(footer);
       grid.appendChild(card);
     });
 

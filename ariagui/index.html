@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ariagui — Ellie (Lalaggi)</title>
+  <meta name="description" content="A lightweight GTK4/libadwaita GUI frontend for the aria2 download manager, written in Vala." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="project-hero">
+    <nav class="project-nav" aria-label="Back to all projects">
+      <a class="back-link" href="../">← All projects</a>
+    </nav>
+    <h1>ariagui</h1>
+    <nav class="links project-hosts" aria-label="Project links">
+        <a class="link-btn" href="https://gitlab.com/Lalaggi/ariagui" target="_blank" rel="noopener"><img class="link-icon" src="../assets/gitlab.svg" alt="" aria-hidden="true" width="19" height="18" />GitLab</a>
+        <a class="link-btn" href="https://github.com/Lalaggi/AriaGUI" target="_blank" rel="noopener"><img class="link-icon" src="../assets/github.svg" alt="" aria-hidden="true" width="19" height="18" />GitHub</a>
+        <a class="link-btn" href="https://codeberg.org/Lalaggi/ariagui" target="_blank" rel="noopener"><img class="link-icon" src="../assets/codeberg.svg" alt="" aria-hidden="true" width="19" height="18" />Codeberg</a>
+    </nav>
+      <p class="project-status"><img src="../assets/pause.svg" alt="" aria-hidden="true" /> Paused — on break, will continue later</p>
+    <p class="project-desc">A lightweight GTK4/libadwaita GUI frontend for the aria2 download manager, written in Vala.</p>
+  </header>
+
+  <main class="project-main">
+    <section class="readme" aria-label="README">
+      <div id="readme-content" class="readme-content">
+        <p>Loading README…</p>
+      </div>
+      <p class="readme-foot">
+        <a id="readme-source" href="https://gitlab.com/Lalaggi/ariagui" target="_blank" rel="noopener">View README</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with static HTML &amp; CSS · Hosted on Cloudflare Pages · © <span id="year"></span> Ellie (Lalaggi)</p>
+    <br>
+    <p>Proud Transgender Woman 🩵🩷🤍🩷🩵</p>
+  </footer>
+
+  <script>const PROJECT = {"name":"ariagui","url":"https://gitlab.com/Lalaggi/ariagui","github":"https://github.com/Lalaggi/AriaGUI","codeberg":"https://codeberg.org/Lalaggi/ariagui","desc":"A lightweight GTK4/libadwaita GUI frontend for the aria2 download manager, written in Vala.","paused":true};</script>
+  <script>const README_DATA = {"text":"\u003cimg align=\"left\" alt=\"AriaGUI\" src=\"data/icons/com.ariagui.app.svg\" width=\"128\" />\n\n# AriaGUI\n\nA lightweight GTK4 graphical frontend for the aria2 download manager, written in Vala.\n\n**Source:** [gitlab.com/Lalaggi/ariagui](https://gitlab.com/Lalaggi/ariagui)\n\n![AriaGUI downloading a file](screenshots/AriaGUI%20Downloading.png)\n\n## Features\n\n- **Download Management** — Add URLs, magnet links, and torrent files; pause, resume, and remove individual downloads\n- **Filter & Search** — Filter by all/active/waiting/finished status, full-text search by filename\n- **Transfer Info** — Per-download progress bars, download/upload speed, ETA, and file size display\n- **Live Updates** — Real-time polling of aria2 via JSON-RPC with live global transfer speeds in the status bar\n- **Preferences** — Configurable download directory, global speed limits, max concurrent downloads, connections per server, split count, and retry settings\n- **Notifications** — Toast and desktop notifications on download completion, optional auto-resume on startup\n- **Protocols** — HTTP/HTTPS, FTP, SFTP, BitTorrent, and Metalink (via aria2)\n\n## Dependencies\n\n**Arch Linux:**\n```bash\nsudo pacman -S vala meson gtk4 libadwaita libsoup3 json-glib\n```\n\n**Debian/Ubuntu:**\n```bash\nsudo apt install vala meson libgtk-4-dev libadwaita-1-dev libsoup-3.0-dev libjson-glib-dev\n```\n\n**Fedora:**\n```bash\nsudo dnf install vala meson gtk4-devel libadwaita-devel libsoup3-devel json-glib-devel\n```\n\n**OpenSUSE Tumbleweed:**\n```bash\nsudo zypper install vala meson gtk4-devel libadwaita-devel libsoup3-devel json-glib-devel\n```\n\n**Void Linux:**\n```bash\nsudo xbps-install vala meson gtk4-devel libadwaita-devel libsoup3-devel json-glib-devel\n```\n\n**Alpine:**\n```bash\nsudo apk add vala meson gtk4.0-dev libadwaita-dev libsoup3-dev json-glib-dev\n```\n\nYou also need **aria2** (package name on most distros, provides the `aria2c` binary).\n\n## Installation\n\n### Flatpak\n\n```bash\nflatpak remote-add --if-not-exists lalaggi-flatpak https://flatpak.lalaggi.xyz/lalaggi-flatpak.flatpakrepo\nflatpak install lalaggi-flatpak xyz.lalaggi.ariagui\n```\n\n### Recommended: [gitpkg](https://gitlab.com/Lalaggi/gitpkg)\n\n```bash\ngitpkg install Lalaggi/ariagui --supplier gitlab.com\n```\n\n### From Source\n\n```bash\ngit clone https://gitlab.com/Lalaggi/ariagui.git\ncd ariagui\nmeson setup build --buildtype=release --prefix=/usr\nsudo ninja -C build install\n```\n\n## Reporting Issues\n\nhttps://gitlab.com/Lalaggi/ariagui/-/issues\n\n## License\n\nApache-2.0 — see [LICENSE](LICENSE).\n","blobBase":"https://gitlab.com/Lalaggi/ariagui/-/blob/main","sourceUrl":"https://gitlab.com/Lalaggi/ariagui/-/blob/main/README.md","sourceLabel":"View README on GitLab ↗"};</script>
+  <script src="../assets/project.js"></script>
+</body>
+</html>
